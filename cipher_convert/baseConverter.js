@@ -123,6 +123,7 @@ function convertBase(s, fromBase, toBase, isVecFrom=false, isVecTo=false){
             }
         }
     }else if(!isVecFrom && !isVecTo){
+        //console.log(s, fromBase, toBase, isVecFrom, isVecTo);
         for(let i = 0; i < s.length; i++){
             result[i] = [];
             for(let j = 0; j  < s[i].length; j++){

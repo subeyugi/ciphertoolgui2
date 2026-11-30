@@ -205,8 +205,8 @@ function decodeStrBin(s, charcode, add, isVec=false){
             s = s2;
         }
         let message = '';
-        let hex = convertBase(s, 2, 16);
-        return decodeStrHex(hex.result, charcode);
+        let hex = convertBase([[[s]]], 2, 16);
+        return decodeStrHex(hex.result[0][0][0], charcode);
     }
 }
 
@@ -230,6 +230,6 @@ function encodeStrBin(s, charcode, isVec=false){
         if(s == '') return new ConverterResult('', '');
         let message = '';
         let hex = encodeStrHex(s, charcode);
-        return convertBase(hex.result, 16, 2);
+        return convertBase([[[hex.result]]], 16, 2, false, false);
     }
 }

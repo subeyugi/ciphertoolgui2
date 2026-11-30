@@ -117,7 +117,15 @@ function calculateInt_sub(vec){//数値で返す
 }
 
 function calculateInt(s, variable, isVec = false){
-    console.log("calcInt", s, variable);
+    //console.log("calcInt", s, variable);
+    //入力エラー対策
+    let vals = Object.values(variable)
+    for(let i = 0; i < vals.length; i++){
+        if(!(/^[0123456789.]+$/.test(vals[i]))){
+            return new ConverterResult("", "変数は10進数にしてください");
+        }
+    }
+
     let message = '';
     if(isVec){
         if(Object.keys(variable).length === 0) variable = {"dummy": [[[0]]]}; //リンク0のときに出力が空白になる対策

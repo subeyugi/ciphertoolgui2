@@ -363,7 +363,6 @@ function updateText(to_id){
             }
             break;
         case CipherType.calc:
-            console.log("calc");
             if(options.float){
                 tmp = calculate(toObj.options.exp, getResults(toObj.fromIds).result, true);
             }else{

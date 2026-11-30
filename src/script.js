@@ -163,8 +163,7 @@ function saveBtnClicked(){
         result.push(val);
     });
 
-    var date = new Date();
-    var year = date.getFullYear();
+    let date = new Date();
     const blob = new Blob([JSON.stringify(result, undefined, 4)], { type: "text/plain"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
